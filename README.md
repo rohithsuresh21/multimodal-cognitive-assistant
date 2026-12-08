@@ -35,6 +35,27 @@ flowchart LR
 
 
 
+## 🏗️ The Python backend
+
+A separate, local retrieval pipeline for typed documents (TXT, PDF, DOCX and CSV). Images and handwriting are handled only by the web demo with a Gemini key.
+
+```mermaid
+flowchart LR
+  U[Upload] --> X[Extract text] --> C[120-word chunks, 30 overlap] --> V[all-MiniLM-L6-v2] --> D[(Local Qdrant)]
+  Q[Question] --> S[Top 5 chunks] --> L[Ollama model, or the passages themselves]
+  D --> S
+```
+
+| File | What is in it |
+|---|---|
+| `main.py` | FastAPI routes: upload, files, chat, health |
+| `file_handler.py` | Text extraction |
+| `ingest.py` | Chunking and indexing |
+| `retrieval.py` | Vector search |
+| `llm_engine.py` | Local model call, with a fallback to quoted passages |
+
+📚 Deeper notes: [build guide](MCA_Build_Guide_v3_Complete.pdf) and [ingestion code analysis](ingest_code_analysis.pdf).
+
 ## ⚡ Run it
 
 ```bash
