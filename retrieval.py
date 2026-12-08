@@ -51,11 +51,11 @@ def retrieve(query: str) -> str:
         return ""
     try:
         query_vector = _get_encoder().encode(query).tolist()
-        results = _get_client().search(
+        results = _get_client().query_points(
             collection_name=COLLECTION_NAME,
-            query_vector=query_vector,
+            query=query_vector,
             limit=TOP_K
-        )
+        ).points
         if not results:
             return ""
         context_parts = []

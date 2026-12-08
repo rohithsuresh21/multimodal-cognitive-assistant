@@ -40,7 +40,6 @@ flowchart LR
 ```bash
 git clone https://github.com/rohithsuresh21/multimodal-cognitive-assistant.git
 cd multimodal-cognitive-assistant
-git checkout showcase-v2
 pip install -r requirements.txt
 uvicorn main:app
 ```
@@ -48,7 +47,7 @@ uvicorn main:app
 ## 🔍 Good to know
 
 - With a key, your files go to Google. Do not add anything sensitive on the free tier.
-- The improved backend and web demo are on the `showcase-v2` branch. Ollama is optional; without it you get matching passages.
+- The web demo code is in `web/`. Ollama is optional; without it you get matching passages.
 
 ---
 
