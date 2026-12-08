@@ -44,12 +44,14 @@ async def serve_ui():
 @app.post("/upload")
 async def upload_file(file: UploadFile = File(...)):
     """Accept a file, save it, extract text, ingest into local Qdrant."""
-    ext = os.path.splitext(file.filename)[1].lower()
+    # Keep only the last path part so a crafted name cannot leave UPLOAD_DIR.
+    name = os.path.basename((file.filename or "").replace("\\", "/"))
+    ext = os.path.splitext(name)[1].lower()
     if ext not in SUPPORTED_TYPES:
         raise HTTPException(status_code=400,
             detail=f"Unsupported type '{ext}'. Allowed: {', '.join(SUPPORTED_TYPES)}")
 
-    dest = os.path.join(UPLOAD_DIR, file.filename)
+    dest = os.path.join(UPLOAD_DIR, name)
     with open(dest, "wb") as f:
         shutil.copyfileobj(file.file, f)
 
@@ -65,13 +67,13 @@ async def upload_file(file: UploadFile = File(...)):
         ingest_knowledge(txt_path)
 
         ingested_files.append({
-            "filename": file.filename,
+            "filename": name,
             "type": ext,
             "word_count": word_count,
             "uploaded_at": datetime.datetime.now().isoformat()
         })
 
-        return {"status": "success", "file": file.filename,
+        return {"status": "success", "file": name,
                 "word_count": word_count,
                 "message": f"Uploaded successfully ({word_count} words)"}
     except Exception as e:
